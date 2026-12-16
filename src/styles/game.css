@@ -1,0 +1,117 @@
+/* ============ 게임 화면 레이아웃 ============ */
+.game {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  min-height: 0;
+  background:
+    radial-gradient(circle at 10% 0%, rgba(239, 211, 188, 0.45), transparent 40%),
+    radial-gradient(circle at 100% 100%, rgba(199, 218, 202, 0.45), transparent 45%),
+    var(--cream);
+}
+.game__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 253, 246, 0.8);
+  backdrop-filter: blur(4px);
+}
+.game__logo {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.12rem;
+  color: var(--brown-dark);
+}
+.game__progress {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--sage);
+  font-size: 0.85rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.game__spacer {
+  flex: 1;
+}
+.game__main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
+  gap: 16px;
+  padding: 14px 16px 16px;
+}
+.game__browser,
+.game__diary {
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 모바일: 탭 전환 */
+.game--mobile .game__main {
+  grid-template-columns: minmax(0, 1fr);
+  padding: 8px 8px 0;
+  gap: 0;
+}
+.game__tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.game__tabs button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 48px;
+  border-radius: 14px;
+  border: 1.5px solid transparent;
+  background: transparent;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.game__tabs button.is-current {
+  background: var(--peach);
+  color: var(--ink);
+  border-color: rgba(140, 107, 85, 0.25);
+}
+.game__tabs-badge {
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--lavender);
+  font-size: 0.72rem;
+  color: #3a3570;
+}
+
+@media (max-width: 899px) {
+  .game__logo {
+    font-size: 1rem;
+  }
+  .game__header {
+    padding: 6px 10px;
+    gap: 6px;
+  }
+  .game__header .btn--small {
+    padding: 0.25em 0.6em;
+    font-size: 0.8rem;
+  }
+}
+@media (max-width: 380px) {
+  .game__logo {
+    display: none;
+  }
+}
+
+/* 모바일에서는 하단 탭 위에 안내창 */
+.game--mobile .guide-overlay {
+  bottom: calc(70px + env(safe-area-inset-bottom));
+}
