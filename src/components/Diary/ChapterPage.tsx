@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useGame } from '../../app/GameContext';
 import { formatDate, useReducedMotion } from '../../app/hooks';
 import { isStoryComplete } from '../../engine/progression';
@@ -107,6 +107,13 @@ export function ChapterPage({ chapter }: { chapter: Chapter }) {
         />
       </div>
 
+      {/* 근거가 필요한 칸은 어느 빈칸을 보고 있든 항상 자기 카드를 갖는다 (엉뚱한 칸에 붙는 일 방지) */}
+      {chapter.blanks
+        .filter((b) => b.requireEvidence && !state.solved[b.id])
+        .map((b) => (
+          <EvidenceCard blank={b} key={b.id} />
+        ))}
+
       {!complete && <MemoCard blank={focused} key={focused.id} />}
 
       {messages.length > 0 && (
@@ -192,22 +199,54 @@ function BlankField({ blank, active, shaking, onFocus, onEnter }: { blank: Blank
   );
 }
 
-/** 빈칸 옆 포스트잇: 힌트와 근거 기록 첨부 */
-function MemoCard({ blank }: { blank: Blank }) {
+/** 근거 기록이 필요한 빈칸 전용 카드 */
+function EvidenceCard({ blank }: { blank: Blank }) {
   const { scenario, state, dispatch, audio } = useGame();
-  const revealed = state.hintsRevealed[blank.id] ?? 0;
-  const attached = state.attachments[blank.id];
-  const result = state.results[blank.id];
+  const attached = state.attachments[blank.id] ?? '';
+  const status = state.results[blank.id]?.status;
   const scraps = state.scraps.map((id) => scenario.records.get(id)).filter((r): r is NonNullable<typeof r> => !!r);
-  const attachedRec = attached ? scenario.records.get(attached) : undefined;
-  const options = useMemo(() => scraps, [scraps]);
+  const needsAttention = status === 'needsEvidence' || status === 'evidenceMismatch';
+
+  return (
+    <section className={`evidence ${needsAttention ? 'evidence--attention' : ''}`} aria-label={`근거 기록: ${blank.label}`}>
+      <p className="evidence__label">
+        {blank.label} <span className="memo__badge">📎 근거 기록 필요</span>
+      </p>
+      <label className="memo__attach">
+        <span>{attached ? '✓ 붙인 기록' : '기록 붙이기'}</span>
+        <select
+          aria-label={`${blank.label}에 붙일 근거 기록`}
+          value={attached}
+          onChange={(e) => {
+            dispatch({ type: 'ATTACH', blankId: blank.id, recordId: e.target.value || null });
+            if (e.target.value) audio.playSfx('sfx_scrap');
+          }}
+          disabled={scraps.length === 0}
+        >
+          <option value="">{scraps.length === 0 ? '스크랩한 기록이 없어요' : '— 붙일 기록 선택 —'}</option>
+          {scraps.map((r) => (
+            <option key={r.id} value={r.id}>
+              {r.title} · {displayNameFor(scenario, r.authorId, r.siteId)}
+              {r.date ? ` · ${formatDate(r.date)}` : ''}
+            </option>
+          ))}
+        </select>
+      </label>
+    </section>
+  );
+}
+
+/** 빈칸 옆 포스트잇: 판정 안내와 힌트 */
+function MemoCard({ blank }: { blank: Blank }) {
+  const { state, dispatch, audio } = useGame();
+  const revealed = state.hintsRevealed[blank.id] ?? 0;
+  const result = state.results[blank.id];
 
   return (
     <aside className="memo" id={`memo-${blank.id}`} aria-label={`메모: ${blank.label}`}>
       <p className="memo__label">
         <span className="memo__pin" aria-hidden="true" />
         {blank.label}
-        {blank.requireEvidence && <span className="memo__badge">📎 근거 기록 필요</span>}
       </p>
       {result && result.status !== 'correct' && result.message && <p className="memo__result">{result.message}</p>}
 
@@ -231,37 +270,7 @@ function MemoCard({ blank }: { blank: Blank }) {
             <span aria-hidden="true">💡</span> 힌트 {revealed + 1}/{blank.hints.length}
           </button>
         )}
-        <label className="memo__attach">
-          <span>
-            <span aria-hidden="true">📎</span> 기록 붙이기
-          </span>
-          <select
-            aria-label={`${blank.label}에 붙일 근거 기록`}
-            value={attached ?? ''}
-            onChange={(e) => {
-              dispatch({ type: 'ATTACH', blankId: blank.id, recordId: e.target.value || null });
-              if (e.target.value) audio.playSfx('sfx_scrap');
-            }}
-            disabled={options.length === 0}
-          >
-            <option value="">{options.length === 0 ? '스크랩한 기록이 없어요' : '— 붙일 기록 선택 —'}</option>
-            {options.map((r) => (
-              <option key={r.id} value={r.id}>
-                {r.title} · {displayNameFor(scenario, r.authorId, r.siteId)}
-                {r.date ? ` · ${formatDate(r.date)}` : ''}
-              </option>
-            ))}
-          </select>
-        </label>
       </div>
-      {attachedRec && (
-        <p className="memo__attached">
-          <span className="memo__clip" aria-hidden="true">
-            📎
-          </span>
-          {attachedRec.title}
-        </p>
-      )}
     </aside>
   );
 }

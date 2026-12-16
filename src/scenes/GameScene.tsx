@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useGame } from '../app/GameContext';
 import { useIsMobile } from '../app/hooks';
 import { Browser } from '../components/Browser/Browser';
@@ -10,7 +10,7 @@ import { progress } from '../engine/progression';
 import { Celebration } from './Celebration';
 
 export function GameScene() {
-  const { scenario, state, dispatch, say, audio, resetGame } = useGame();
+  const { scenario, state, dispatch, say, audio, resetGame, startDemo } = useGame();
   const isMobile = useIsMobile();
   const [tab, setTab] = useState<'browser' | 'diary'>('browser');
   const [modal, setModal] = useState<'sound' | 'restart' | null>(null);
@@ -33,13 +33,24 @@ export function GameScene() {
     if (isMobile) setTab('browser');
   };
 
+  // 시연용: 진행도 표시를 연달아 5번 누르면 숨은 버튼이 나타난다 (다시 5번 누르면 숨김)
+  const [demoShown, setDemoShown] = useState(false);
+  const taps = useRef({ count: 0, at: 0 });
+  const tapProgress = () => {
+    const now = Date.now();
+    taps.current = { count: now - taps.current.at < 1000 ? taps.current.count + 1 : 1, at: now };
+    if (taps.current.count < 5) return;
+    taps.current.count = 0;
+    setDemoShown((v) => !v);
+  };
+
   const transitioning = state.scene === 'transition';
 
   return (
     <div className={`scene game ${isMobile ? 'game--mobile' : ''}`} data-tab={tab} aria-hidden={transitioning || undefined}>
       <header className="game__header">
         <span className="game__logo">Someone's Story</span>
-        <span className="game__progress" aria-label={`이야기 완성도 ${solved}/${total}`}>
+        <span className="game__progress" onClick={tapProgress} aria-label={`이야기 완성도 ${solved}/${total}`}>
           <span aria-hidden="true">✎</span> {solved}/{total}
         </span>
         <span className="game__spacer" />
@@ -57,6 +68,21 @@ export function GameScene() {
           메뉴
         </button>
       </header>
+
+      {demoShown && (
+        <div className="game__demo">
+          <button
+            type="button"
+            className="btn btn--soft btn--small"
+            onClick={() => {
+              setDemoShown(false);
+              startDemo();
+            }}
+          >
+            시연용 · 엔딩으로 바로 가기 <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      )}
 
       <div className="game__main">
         <div className="game__browser" hidden={isMobile && tab !== 'browser'}>

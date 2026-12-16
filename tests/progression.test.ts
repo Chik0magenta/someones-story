@@ -161,6 +161,23 @@ describe('저장과 이어하기', () => {
     expect(reduce(loadState(scenario, storage)!, { type: 'CONTINUE' }).scene).toBe('messenger');
   });
 
+  it('시연용 완성: 엔딩까지 갈 수 있고 원래 저장을 덮지 않는다', () => {
+    const storage = new MemoryStorage();
+    const played = run(createInitialState(scenario), { type: 'START_NEW' }, { type: 'FINISH_INTRO' }, { type: 'TOGGLE_SCRAP', recordId: 'blog-birth' });
+    saveState(played, storage);
+    const demo = reduce(played, { type: 'DEMO_COMPLETE' });
+    expect(isStoryComplete(scenario, demo)).toBe(true);
+    expect(demo.celebrationOpen).toBe(true);
+    expect(demo.scraps).toEqual(['blog-birth']);
+    const ended = reduce(demo, { type: 'SUBMIT' });
+    expect(ended.scene).toBe('transition');
+    saveState(ended, storage);
+    const back = reduce(ended, { type: 'RESET', to: loadState(scenario, storage)! });
+    expect(back.demo).toBeUndefined();
+    expect(back.solved).toEqual({});
+    expect(back.resumeScene).toBe('game');
+  });
+
   it('타이틀로 나갔다가 이어하기', () => {
     let s = run(createInitialState(scenario), { type: 'START_NEW' }, { type: 'FINISH_INTRO' }, { type: 'GO_TITLE' });
     expect(s.scene).toBe('title');

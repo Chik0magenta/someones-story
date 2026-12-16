@@ -435,15 +435,26 @@
   background: #fff;
   font-size: 0.84rem;
 }
-.memo__attached {
+/* 근거 기록이 필요한 칸 전용 카드 */
+.evidence {
+  margin: 18px 0 0;
+  padding: 12px 14px;
+  border: 1.5px dashed rgba(106, 98, 160, 0.5);
+  border-radius: 10px;
+  background: rgba(200, 197, 228, 0.22);
+  font-size: 0.9rem;
+}
+.evidence--attention {
+  border-style: solid;
+  border-color: #6a62a0;
+}
+.evidence__label {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
-  margin: 8px 0 0;
-  padding: 4px 8px;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.7);
-  font-size: 0.84rem;
+  gap: 6px 10px;
+  margin: 0 0 6px;
+  font-weight: 800;
 }
 
 .feedback-note {

@@ -205,3 +205,45 @@ test('새로 고침해도 이어서 할 수 있다', async ({ page }) => {
   await page.getByRole('button', { name: '이어서 하기' }).click();
   await expect(page.getByRole('heading', { name: '몽실이 없인 못 자요' })).toBeVisible();
 });
+
+test('근거 기록은 한 번에 생일 칸에 붙고, 시연 버튼은 원래 진행을 지우지 않는다', async ({ page }, testInfo) => {
+  const mobile = testInfo.project.name === 'mobile';
+  await page.goto('./');
+  await page.getByRole('button', { name: /이야기 시작/ }).click();
+  await page.getByRole('button', { name: '건너뛰기' }).click();
+  await closeGuides(page);
+  const bar = page.getByRole('textbox', { name: '주소 또는 검색어' });
+  await bar.fill('daylog.example/sunshine/post/1');
+  await bar.press('Enter');
+  await page.getByRole('button', { name: '스크랩', exact: true }).click();
+  await closeGuides(page);
+  if (mobile) await page.getByRole('button', { name: /^다이어리 \d\/\d/ }).click();
+
+  // 위에서 아래 순서로 입력해 마지막 포커스가 인형 칸이어도 근거는 생일에 붙는다
+  await page.getByRole('button', { name: '01', exact: true }).click();
+  await page.getByRole('textbox', { name: '하람이가 태어난 날' }).fill('5월 14일');
+  await page.getByRole('textbox', { name: '하얀 토끼 인형의 이름' }).fill('몽실이');
+  await expect(page.locator('.chapter-page select')).toHaveCount(1);
+  await page.getByLabel('하람이가 태어난 날에 붙일 근거 기록').selectOption('blog-birth');
+  await page.getByRole('button', { name: '이야기 맞춰 보기' }).click();
+  await expect(page.getByRole('img', { name: '이 챕터의 이야기가 완성되었습니다' })).toBeVisible();
+  await closeGuides(page);
+  await page.getByRole('button', { name: '02', exact: true }).click();
+  await expect(page.locator('.chapter-page select')).toHaveCount(0);
+
+  // 시연 버튼
+  const demo = page.getByRole('button', { name: /시연용/ });
+  await expect(demo).toHaveCount(0);
+  const pill = page.locator('.game__progress');
+  for (let i = 0; i < 5; i++) await pill.click();
+  await noHorizontalScroll(page);
+  await demo.click();
+  await page.getByRole('button', { name: '다이어리 건네기' }).click();
+  await expect(page.locator('.messenger')).toBeVisible({ timeout: 15_000 });
+  await page.getByRole('button', { name: '건너뛰기' }).click();
+  await page.getByRole('button', { name: /이야기의 출처 살펴보기/ }).click({ timeout: 30_000 });
+  await page.getByRole('button', { name: '처음부터 다시 하기' }).click();
+
+  await page.getByRole('button', { name: '이어서 하기' }).click();
+  await expect(page.locator('.game__progress')).toContainText('2/7');
+});

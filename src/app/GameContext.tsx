@@ -36,6 +36,8 @@ interface GameContextValue {
   /** 한 번만 보여 줄 안내. 이미 본 key면 무시 */
   sayOnce: (key: string, lines: DialogueLine[] | undefined) => void;
   resetGame: () => void;
+  /** 시연용: 남은 빈칸을 채우고 엔딩 직전으로 */
+  startDemo: () => void;
   hasSave: boolean;
 }
 
@@ -52,7 +54,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
 
   // 진행 상태 저장 (타이틀에서는 저장하지 않음 — 이어하기 정보를 덮지 않도록)
   useEffect(() => {
-    if (state.scene === 'title') return;
+    if (state.scene === 'title' || state.demo) return;
     const id = window.setTimeout(() => {
       saveState(state);
       setHasSave(true);
@@ -83,12 +85,31 @@ export function GameProvider({ children }: { children: ReactNode }) {
     first.onDone?.();
   }, []);
 
+  // 시연이 끝나면 저장해 둔 원래 진행으로 되돌린다
+  const endDemo = useCallback(() => {
+    const original = loadState(scenario);
+    setQueue([]);
+    setHasSave(!!original);
+    dispatch({ type: 'RESET', to: original ?? undefined });
+  }, []);
+
+  useEffect(() => {
+    if (state.demo && state.scene === 'title') endDemo();
+  }, [state.demo, state.scene, endDemo]);
+
+  const startDemo = useCallback(() => {
+    saveState(stateRef.current);
+    setQueue([]);
+    dispatch({ type: 'DEMO_COMPLETE' });
+  }, []);
+
   const resetGame = useCallback(() => {
+    if (stateRef.current.demo) return endDemo();
     clearSavedState(scenario.id);
     setHasSave(false);
     setQueue([]);
     dispatch({ type: 'RESET' });
-  }, []);
+  }, [endDemo]);
 
   const value: GameContextValue = {
     scenario,
@@ -101,6 +122,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
     dismissGuide,
     sayOnce,
     resetGame,
+    startDemo,
     hasSave,
   };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

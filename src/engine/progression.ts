@@ -35,6 +35,8 @@ export interface GameState {
   searches: string[];
   celebrationOpen: boolean;
   submitted: boolean;
+  /** 시연용으로 완성한 상태. 저장하지 않으며, 타이틀로 돌아가면 원래 저장으로 되돌린다 */
+  demo?: boolean;
   /** 타이틀에서 '이어서 하기'를 누르면 돌아갈 장면 */
   resumeScene?: SceneId;
 }
@@ -87,7 +89,8 @@ export type GameAction =
   | { type: 'OPEN_CELEBRATION' }
   | { type: 'CLOSE_CELEBRATION' }
   | { type: 'SUBMIT' }
-  | { type: 'RESET' };
+  | { type: 'DEMO_COMPLETE' }
+  | { type: 'RESET'; to?: GameState };
 
 const uniqPush = (arr: string[], v: string) => (arr.includes(v) ? arr : [...arr, v]);
 
@@ -172,8 +175,21 @@ export function gameReducer(scenario: Scenario) {
       case 'SUBMIT':
         if (!isStoryComplete(scenario, state)) return state;
         return { ...state, submitted: true, scene: 'transition' };
+      case 'DEMO_COMPLETE':
+        // 남은 빈칸을 채우고 완성 화면을 연다. 탐색·스크랩 수는 실제 플레이 값을 그대로 둔다
+        return {
+          ...state,
+          demo: true,
+          tutorialDone: true,
+          answers: Object.fromEntries([...scenario.blanks.values()].map((b) => [b.id, b.display])),
+          solved: Object.fromEntries([...scenario.blanks.keys()].map((id) => [id, true])),
+          results: {},
+          completedChapters: scenario.chapters.map((c) => c.id),
+          diaryPage: 'final',
+          celebrationOpen: true,
+        };
       case 'RESET':
-        return createInitialState(scenario);
+        return action.to ?? createInitialState(scenario);
     }
   };
 }
@@ -241,7 +257,7 @@ export function loadState(scenario: Scenario, storage: Storage | undefined = saf
 }
 
 export function saveState(state: GameState, storage: Storage | undefined = safeStorage()): void {
-  if (!storage) return;
+  if (!storage || state.demo) return;
   try {
     storage.setItem(storageKey(state.scenarioId), JSON.stringify(state));
   } catch {
