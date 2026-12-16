@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "note": "음원 파일이 없으면 BGM은 합성 임시 음악(설정에서 끌 수 있음), 효과음은 Web Audio 합성음으로 대체됩니다. path의 확장자가 달라도(.mp3/.ogg/.m4a/.wav/.webm) 같은 파일명이면 자동으로 인식합니다.",
+  "tracks": [
+    {
+      "id": "bgm_main",
+      "kind": "bgm",
+      "path": "assets/music/bgm_main.mp3",
+      "loop": true,
+      "volume": 0.6,
+      "description": "전반부 메인 BGM. 따뜻한 일상물 비주얼 노벨 분위기, 피아노 또는 어쿠스틱 기타·글로켄슈필 중심, 70~85 BPM, 잔잔하고 살짝 향수를 자극하는 장조 곡. 1~2분 길이의 자연스러운 루프.",
+      "usage": "타이틀 ~ 다이어리 제출 직전"
+    },
+    {
+      "id": "amb_room",
+      "kind": "ambient",
+      "path": "assets/music/amb_room.mp3",
+      "loop": true,
+      "volume": 0.35,
+      "description": "엔딩 메신저 장면용 최소 앰비언트(선택). 조용한 밤 방 안의 저역 룸톤, 멀리서 들리는 냉장고 험 정도. 음악적 요소·공포 효과음 금지.",
+      "usage": "메신저 장면 (없으면 완전한 정적)"
+    },
+    { "id": "sfx_click", "kind": "sfx", "path": "assets/sfx/sfx_click.mp3", "volume": 0.5, "description": "버튼 클릭. 나무 블록이나 종이를 톡 건드리는 짧고 부드러운 소리 (≤0.15초).", "usage": "일반 버튼" },
+    { "id": "sfx_page", "kind": "sfx", "path": "assets/sfx/sfx_page.mp3", "volume": 0.6, "description": "다이어리 페이지 넘기기. 두꺼운 종이가 사락 넘어가는 소리 (0.3~0.5초).", "usage": "다이어리 페이지 이동" },
+    { "id": "sfx_scrap", "kind": "sfx", "path": "assets/sfx/sfx_scrap.mp3", "volume": 0.6, "description": "단서 스크랩. 마스킹테이프를 찍 떼어 붙이는 소리 + 작은 반짝임 (0.4초).", "usage": "기록 스크랩" },
+    { "id": "sfx_stamp", "kind": "sfx", "path": "assets/sfx/sfx_stamp.mp3", "volume": 0.7, "description": "완성 스탬프. 고무 도장을 종이에 꾹 찍는 둔탁하고 기분 좋은 소리 (0.3초).", "usage": "챕터 완성 스탬프" },
+    { "id": "sfx_complete", "kind": "sfx", "path": "assets/sfx/sfx_complete.mp3", "volume": 0.6, "description": "챕터/다이어리 완성 징글. 오르골·글로켄슈필의 짧은 상행 아르페지오 (1~1.5초).", "usage": "챕터 완료, 다이어리 완성" },
+    { "id": "sfx_correct", "kind": "sfx", "path": "assets/sfx/sfx_correct.mp3", "volume": 0.5, "description": "빈칸이 이야기로 바뀌는 순간. 연필 사각임 + 맑은 벨 한 음 (0.5초).", "usage": "정답 입력" },
+    { "id": "sfx_retry", "kind": "sfx", "path": "assets/sfx/sfx_retry.mp3", "volume": 0.45, "description": "오답. 실패 버저 금지. 고개를 갸웃하는 듯한 부드러운 두 음 하행 (0.4초).", "usage": "오답 입력" },
+    { "id": "sfx_hint", "kind": "sfx", "path": "assets/sfx/sfx_hint.mp3", "volume": 0.45, "description": "힌트 열기. 작은 종소리 반짝임 (0.4초).", "usage": "힌트 보기" },
+    { "id": "sfx_typing", "kind": "sfx", "path": "assets/sfx/sfx_typing.mp3", "volume": 0.25, "description": "스마트폰 키보드 타이핑 한 타. 매우 짧고 건조한 탭 (≤0.05초). 반복 재생됨.", "usage": "엔딩 메시지 입력" },
+    { "id": "sfx_send", "kind": "sfx", "path": "assets/sfx/sfx_send.mp3", "volume": 0.55, "description": "메시지 전송. 흔한 메신저의 평범한 '슉' 전송음 (0.3초). 불길하게 가공하지 말 것.", "usage": "엔딩 메시지 전송" },
+    { "id": "sfx_receive", "kind": "sfx", "path": "assets/sfx/sfx_receive.mp3", "volume": 0.5, "description": "메시지 수신. 평범한 두 음 알림 (0.4초).", "usage": "엔딩 답장 수신" }
+  ]
+}

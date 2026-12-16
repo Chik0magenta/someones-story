@@ -1,0 +1,159 @@
+{
+  "protagonistId": "haram",
+  "characters": [
+    {
+      "id": "haram",
+      "kind": "person",
+      "name": "윤하람",
+      "relation": "이야기의 주인공",
+      "category": "self",
+      "birthDate": "2005-05-14",
+      "profile": "솔빛대학교 시각디자인학과 3학년(2024년 입학). 그림책 동아리 '책갈피' 부원. SNS에는 가끔 그림만 올리고 얼굴 사진은 올리지 않는다.",
+      "accounts": [
+        {
+          "siteId": "moment",
+          "handle": "haram.draws",
+          "displayName": "하람",
+          "bio": "그림 그리는 하람 🐰 솔빛대 시디 24",
+          "avatar": "IMG-PROFILE-001",
+          "following": ["jiwoo.jj", "sujeong.day"]
+        }
+      ]
+    },
+    {
+      "id": "mom",
+      "kind": "person",
+      "name": "김수진",
+      "relation": "어머니",
+      "category": "parent",
+      "profile": "하람이 태어난 2005년부터 블로그 '햇살 일기'에 성장 기록을 남겼다. 2024년 하람의 부탁으로 성장 일기를 마무리했지만 이전 글은 그대로 남아 있다.",
+      "accounts": [
+        {
+          "siteId": "daylog",
+          "handle": "sunshine",
+          "displayName": "햇살맘",
+          "blogTitle": "햇살 일기",
+          "bio": "2005년 봄, 우리 집에 찾아온 햇살이의 하루하루를 기록합니다.",
+          "avatar": "IMG-PROFILE-002"
+        }
+      ]
+    },
+    {
+      "id": "aunt",
+      "kind": "person",
+      "name": "김수정",
+      "relation": "이모",
+      "category": "family",
+      "profile": "엄마의 여동생. 하람의 첫돌에 하얀 토끼 인형을 선물했다. 꽃과 사진을 좋아한다.",
+      "accounts": [
+        {
+          "siteId": "moment",
+          "handle": "sujeong.day",
+          "displayName": "수정",
+          "bio": "꽃 좋아하는 사람 🌷 공식 조카 바보",
+          "avatar": "IMG-PROFILE-003",
+          "following": ["haram.draws"]
+        }
+      ]
+    },
+    {
+      "id": "jiwoo",
+      "kind": "person",
+      "name": "정지우",
+      "relation": "유치원 때부터의 친구",
+      "category": "friend",
+      "profile": "해바라기유치원 별님반 시절부터 하람과 친구. 필름카메라를 좋아한다.",
+      "accounts": [
+        {
+          "siteId": "moment",
+          "handle": "jiwoo.jj",
+          "displayName": "지우",
+          "bio": "필름 사진 📷 / 유치원 때부터 하람이 친구",
+          "avatar": "IMG-PROFILE-004",
+          "following": ["haram.draws"]
+        }
+      ]
+    },
+    {
+      "id": "teacher",
+      "kind": "person",
+      "name": "박은주",
+      "relation": "해바라기유치원 별님반 담임 (2010)",
+      "category": "institution",
+      "profile": "2010년 하람이 다닌 별님반의 담임 선생님. 유치원 홈페이지에 발표회 후기를 올렸다. 엔딩에서 이 사람을 사칭한 계정이 등장한다(본인은 아무 관련 없음)."
+    },
+    {
+      "id": "haebaragi",
+      "kind": "organization",
+      "name": "해바라기유치원",
+      "relation": "하람이 다닌 유치원",
+      "category": "institution",
+      "profile": "2010년대 초반에 만든 홈페이지를 지금도 운영 중이며, 옛 게시물은 '추억 앨범'에 남아 있다."
+    },
+    {
+      "id": "chaekgalpi",
+      "kind": "organization",
+      "name": "솔빛대 그림책 동아리 책갈피",
+      "relation": "하람의 대학 동아리",
+      "category": "institution",
+      "accounts": [
+        {
+          "siteId": "daylog",
+          "handle": "chaekgalpi",
+          "displayName": "책갈피",
+          "blogTitle": "책갈피 · 솔빛대 그림책 동아리",
+          "bio": "솔빛대학교 그림책 동아리 책갈피의 활동 기록입니다.",
+          "avatar": "IMG-PROFILE-005"
+        }
+      ]
+    },
+    {
+      "id": "bookafternoon",
+      "kind": "person",
+      "name": "책 읽는 오후",
+      "relation": "관계 없음 (전시 관람객)",
+      "category": "other",
+      "accounts": [
+        {
+          "siteId": "daylog",
+          "handle": "bookafternoon",
+          "displayName": "책 읽는 오후",
+          "blogTitle": "책 읽는 오후",
+          "bio": "그림책과 전시, 그리고 오후의 차 한 잔.",
+          "avatar": "IMG-PROFILE-006"
+        }
+      ]
+    },
+    {
+      "id": "walkj",
+      "kind": "person",
+      "name": "산책하는 J",
+      "relation": "관계 없음",
+      "category": "other",
+      "accounts": [
+        {
+          "siteId": "daylog",
+          "handle": "walk.j",
+          "displayName": "산책하는 J",
+          "blogTitle": "느린 산책 노트",
+          "bio": "동네 골목과 작은 가게들을 걷고 씁니다.",
+          "avatar": "IMG-PROFILE-007"
+        }
+      ]
+    },
+    {
+      "id": "guide",
+      "kind": "guide",
+      "name": "모아",
+      "relation": "안내자",
+      "profile": "플레이어에게 이야기를 완성해 달라고 부탁하는 안내자. 정체는 끝까지 밝혀지지 않는다."
+    },
+    {
+      "id": "monsil",
+      "kind": "object",
+      "name": "몽실이",
+      "relation": "하람의 애착 토끼 인형",
+      "profile": "2006년 첫돌에 이모가 선물한 하얀 토끼 인형. 왼쪽 귀에 파란 리본."
+    }
+  ]
+}

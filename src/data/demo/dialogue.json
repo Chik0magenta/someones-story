@@ -1,0 +1,74 @@
+{
+  "title": {
+    "gameTitle": "Someone's Story",
+    "subtitle": "누군가의 이야기",
+    "background": "IMG-BG-001",
+    "startLabel": "이야기 시작",
+    "continueLabel": "이어서 하기",
+    "newGameLabel": "처음부터 다시",
+    "notice": "등장하는 인물·기관·웹사이트·기록은 모두 가상입니다. 진행 상황은 이 브라우저 안에만 저장됩니다.",
+    "credits": [
+      { "role": "기획·시나리오", "name": "Someone's Story 팀 (임시)" },
+      { "role": "프로토타입", "name": "v0.1 · React + TypeScript" },
+      { "role": "캠페인", "name": "개인정보보호 인식 제고 캠페인" },
+      { "role": "이미지·음악", "name": "제작 예정 (현재 플레이스홀더와 합성음)" }
+    ]
+  },
+  "guide": {
+    "name": "모아",
+    "portraits": {
+      "default": "IMG-CHAR-001",
+      "happy": "IMG-CHAR-002",
+      "shadow": "IMG-CHAR-003"
+    }
+  },
+  "introBackground": "IMG-BG-002",
+  "intro": [
+    { "speaker": "narration", "text": "세상에는 수많은 이야기가 있어요." },
+    { "speaker": "narration", "text": "누군가의 소중한 추억은, 인터넷 어딘가에도 남아 있답니다." },
+    { "speaker": "guide", "expression": "default", "text": "안녕하세요! 저는 흩어진 이야기를 모으는 ‘모아’라고 해요." },
+    { "speaker": "guide", "text": "오늘은 부탁드릴 일이 있어서 찾아왔어요. 여기, 아직 비어 있는 다이어리가 한 권 있거든요." },
+    { "speaker": "guide", "text": "첫 장에 적힌 이름은 ‘윤하람’. 이 다이어리의 주인공이에요." },
+    { "speaker": "guide", "expression": "happy", "text": "흩어진 기록을 모아, 한 사람의 이야기를 완성해 볼까요?" }
+  ],
+  "tutorial": [
+    { "speaker": "guide", "text": "왼쪽은 작은 인터넷이에요. 검색창에 이름이나 장소, 추억을 입력하면 관련된 기록을 찾을 수 있어요.", "mobileText": "‘인터넷’ 탭은 작은 인터넷이에요. 검색창에 이름이나 장소, 추억을 입력하면 관련된 기록을 찾을 수 있어요." },
+    { "speaker": "guide", "text": "기록 속 링크나 @아이디, #태그를 누르면 다른 기록으로 건너갈 수도 있어요. 사진 속 작은 글씨도 놓치지 마세요." },
+    { "speaker": "guide", "text": "마음에 드는 기록은 ☆ 스크랩으로 다이어리에 붙여 두세요. 언제든 다시 꺼내 볼 수 있어요." },
+    { "speaker": "guide", "text": "오른쪽 다이어리의 빈칸은 직접 채워 주세요. 한 챕터를 다 채우면 ‘이야기 맞춰 보기’를 눌러요. 막히면 💡를 눌러도 좋아요.", "mobileText": "‘다이어리’ 탭의 빈칸은 직접 채워 주세요. 한 챕터를 다 채우면 ‘이야기 맞춰 보기’를 눌러요. 막히면 💡를 눌러도 좋아요." },
+    { "speaker": "guide", "expression": "happy", "text": "먼저 주인공의 이름, ‘윤하람’을 검색해 보는 건 어때요?" }
+  ],
+  "events": {
+    "firstScrap": [
+      { "speaker": "guide", "text": "좋은 기록을 찾았네요! 스크랩한 기록은 다이어리의 ‘스크랩북’ 페이지에서 다시 볼 수 있어요." }
+    ],
+    "firstNoResults": [
+      { "speaker": "guide", "text": "찾는 기록이 없나 봐요. 이름의 일부나 장소, 행사 이름처럼 짧게 검색해 보세요." }
+    ],
+    "allComplete": [
+      { "speaker": "guide", "expression": "happy", "text": "와… 모든 페이지가 채워졌어요! 다이어리 마지막 장에서 완성된 이야기를 읽어 볼까요?" }
+    ]
+  },
+  "queryTips": [
+    {
+      "query": "윤하람",
+      "lines": [
+        { "speaker": "guide", "text": "가족들은 보통 성을 빼고 이름만 부르잖아요. ‘하람’처럼 짧게 검색하면 더 많은 기록이 나올지도 몰라요." }
+      ]
+    }
+  ],
+  "feedback": {
+    "wrong": [
+      "아직 이야기의 조각이 맞지 않는 것 같아요.",
+      "음… 다른 기록도 살펴볼까요?",
+      "조금만 더 찾아보면 맞는 조각이 보일 거예요."
+    ],
+    "empty": "아직 비어 있어요.",
+    "correct": "이야기가 이어졌어요.",
+    "evidenceRequired": "이 조각은 뒷받침하는 기록을 함께 붙여야 해요. 스크랩한 기록 중 하나를 📎로 붙여 주세요.",
+    "evidenceMismatch": "붙인 기록만으로는 이 내용을 확인하기 어려워요. 다른 기록을 붙여 볼까요?",
+    "dateYearMismatch": "월과 일은 맞는 것 같아요. 그런데 연도가 조금 다르네요.",
+    "partial": "맞춰 본 조각들이 이야기에 스며들었어요. 남은 빈칸도 채워 볼까요?",
+    "retry": "아직 자리를 찾지 못한 조각이 있어요. 천천히 다시 살펴봐요."
+  }
+}

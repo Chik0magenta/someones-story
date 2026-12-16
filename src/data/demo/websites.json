@@ -1,0 +1,45 @@
+{
+  "homeSiteId": "storysearch",
+  "sites": [
+    {
+      "id": "storysearch",
+      "kind": "search",
+      "name": "StorySearch",
+      "domain": "storysearch.example",
+      "tagline": "세상에 남겨진 이야기를 찾아 드려요",
+      "searchPlaceholder": "이름, 장소, 추억을 검색해 보세요",
+      "suggestions": ["성장 일기", "발표회", "토끼 인형", "그림책 전시"]
+    },
+    {
+      "id": "daylog",
+      "kind": "blog",
+      "name": "Daylog",
+      "domain": "daylog.example",
+      "tagline": "하루를 기록하는 가장 따뜻한 방법",
+      "featuredAccounts": ["bookafternoon", "walk.j"]
+    },
+    {
+      "id": "moment",
+      "kind": "sns",
+      "name": "Moment",
+      "domain": "moment.example",
+      "tagline": "지금 이 순간을 나누세요",
+      "featuredTags": ["추억", "그림책", "조카바보"]
+    },
+    {
+      "id": "haebaragi",
+      "kind": "institution",
+      "name": "해바라기유치원",
+      "domain": "haebaragi-kinder.example",
+      "tagline": "해처럼 밝게, 꽃처럼 곱게",
+      "ownerId": "haebaragi",
+      "homeDocId": "kinder-home",
+      "nav": [
+        { "label": "원 소개", "docId": "kinder-home" },
+        { "label": "선생님 소개", "docId": "kinder-teachers" },
+        { "label": "추억 앨범", "docId": "kinder-album" }
+      ],
+      "footer": "해바라기유치원 · 이 홈페이지는 2012년에 개편되었습니다."
+    }
+  ]
+}

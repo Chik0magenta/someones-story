@@ -1,0 +1,166 @@
+/* ============ 가상 브라우저 프레임 ============ */
+.browser {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+  border: 1.5px solid #e6dccd;
+  box-shadow: var(--shadow-soft);
+}
+.browser__tabbar {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 8px 12px 0;
+  background: #f1e9dc;
+}
+.browser__dots {
+  display: flex;
+  gap: 6px;
+  padding-bottom: 10px;
+}
+.browser__dots i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--peach);
+}
+.browser__dots i:nth-child(2) {
+  background: var(--sage);
+}
+.browser__dots i:nth-child(3) {
+  background: var(--lavender);
+}
+.browser__tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(320px, 70%);
+  padding: 7px 16px 8px;
+  border-radius: 12px 12px 0 0;
+  background: #fff;
+  font-size: 0.85rem;
+  color: var(--ink);
+}
+.browser__tab-glyph {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: var(--cream);
+  font-size: 0.8rem;
+}
+.browser__tab--blog .browser__tab-glyph {
+  background: #e3f0e4;
+}
+.browser__tab--sns .browser__tab-glyph {
+  background: #f6e1ea;
+}
+.browser__tab--institution .browser__tab-glyph {
+  background: #fff1c9;
+}
+.browser__tab-title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.browser__toolbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-bottom: 1px solid #efe6d8;
+  background: #fff;
+}
+.browser__address {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 4px;
+  padding: 0 12px;
+  height: 38px;
+  border-radius: 999px;
+  background: #f6f1e8;
+  border: 1.5px solid transparent;
+}
+.browser__address:focus-within {
+  background: #fff;
+  border-color: var(--lavender);
+}
+.browser__lock {
+  font-size: 0.75rem;
+  opacity: 0.6;
+}
+.browser__address input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  background: transparent;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+.browser__address input:focus {
+  outline: none;
+  color: var(--ink);
+}
+.scrap-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--lavender);
+  background: #fff;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #4b469b;
+}
+.scrap-btn:hover {
+  background: #f7f6fd;
+}
+.scrap-btn.is-on {
+  background: var(--lavender);
+  color: #2f2a7a;
+}
+.browser__viewport {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  background: #fff;
+}
+.browser__viewport:focus {
+  outline: none;
+}
+
+@media (max-width: 599px) {
+  .browser__tabbar {
+    display: none;
+  }
+  .browser__toolbar {
+    padding: 4px 6px;
+    gap: 0;
+  }
+  .browser .icon-btn {
+    width: 34px;
+    height: 34px;
+  }
+  .scrap-btn {
+    padding: 0 10px;
+    font-size: 0.8rem;
+  }
+  .browser__address {
+    padding: 0 8px;
+  }
+}

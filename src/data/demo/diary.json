@@ -1,0 +1,202 @@
+{
+  "cover": {
+    "title": "Someone's Story",
+    "subtitle": "누군가의 이야기",
+    "ownerLabel": "이 다이어리의 주인공",
+    "ownerName": "윤하람",
+    "image": "IMG-DIARY-COVER",
+    "lead": "흩어진 기록을 모아 빈칸을 채워 주세요. 빈칸이 모두 채워지면, 한 사람의 이야기가 완성됩니다.",
+    "openLabel": "첫 장 펼치기"
+  },
+  "chapters": [
+    {
+      "id": "ch1",
+      "number": 1,
+      "title": "햇살 같은 아이",
+      "period": "2005 – 2007",
+      "illustration": "IMG-DIARY-001",
+      "paragraphs": [
+        "이야기의 주인공, 하람이는 {{birthday}} 새벽에 태어났습니다. 엄마는 하람이를 태명인 ‘햇살이’라고 부르곤 했지요.",
+        "첫 생일에 이모에게 선물 받은 하얀 토끼 인형 {{doll}}는 그날부터 하람이의 단짝이 되었습니다. 왼쪽 귀에 파란 리본을 단, 잠들 때도 꼭 안고 자는 친구였어요."
+      ],
+      "blanks": [
+        {
+          "id": "birthday",
+          "label": "하람이가 태어난 날",
+          "placeholder": "몇 월 며칠?",
+          "type": "date",
+          "date": "2005-05-14",
+          "answers": ["5월 14일"],
+          "display": "5월 14일",
+          "requireEvidence": true,
+          "evidence": ["blog-birth", "moment-aunt-dol"],
+          "hints": [
+            "생일을 그대로 적어 둔 기록은 없을지도 몰라요. 글이 올라온 날짜와 본문 속 ‘일주일 전’, ‘다음 날’ 같은 표현을 함께 살펴봐요.",
+            "엄마 블로그의 첫 글, 또는 이모가 다시 올린 첫돌 사진을 찾아보세요. 사진 귀퉁이의 날짜 표시도 단서가 돼요."
+          ],
+          "nearMisses": [
+            { "answers": ["5월 13일"], "message": "그날은 돌잔치를 연 날이에요. 진짜 생일은 그다음 날이었다고 했죠?" },
+            { "answers": ["5월 21일"], "message": "그날은 엄마가 블로그에 첫 글을 올린 날이에요. 글 속에 ‘일주일 전’이라는 말이 있었죠?" },
+            { "answers": ["5월 15일"], "message": "그날은 돌잔치 이야기가 블로그에 올라온 날이에요. 생일은 조금 더 앞이에요." }
+          ],
+          "solution": "엄마의 첫 글(2005-05-21) '딱 일주일 전 새벽' → 5월 14일. 또는 이모의 Moment(2021-05-13) '15년 전 오늘'(사진 날짜 2006.05.13) + '진짜 생일은 바로 다음 날' → 5월 14일."
+        },
+        {
+          "id": "doll",
+          "label": "하얀 토끼 인형의 이름",
+          "placeholder": "인형의 이름",
+          "type": "text",
+          "answers": ["몽실이", "몽실"],
+          "display": "몽실이",
+          "evidence": ["blog-monsil"],
+          "hints": [
+            "하얀 토끼 인형에 얽힌 이야기는 가족의 블로그에 남아 있을 것 같아요.",
+            "‘토끼 인형’이나 ‘인형’으로 검색해 보세요."
+          ],
+          "nearMisses": [
+            { "answers": ["토끼", "토끼인형", "하얀토끼", "하얀토끼인형"], "message": "맞아요, 하얀 토끼 인형이었어요! 그런데 그 인형에게도 이름이 있었을 거예요." },
+            { "answers": ["햇살이", "햇살"], "message": "햇살이는 하람이의 태명이에요. 인형의 이름은 따로 있었어요." }
+          ],
+          "solution": "엄마의 블로그 '몽실이 없인 못 자요'(2007-09-08)에 직접 등장."
+        }
+      ],
+      "completeLines": [
+        { "speaker": "guide", "expression": "happy", "text": "첫 번째 페이지가 완성됐어요! 작은 손, 하얀 토끼 인형… 정말 따뜻한 시작이네요." }
+      ]
+    },
+    {
+      "id": "ch2",
+      "number": 2,
+      "title": "별님반의 겨울",
+      "period": "2010",
+      "illustration": "IMG-DIARY-002",
+      "paragraphs": [
+        "여섯 살 겨울, 하람이는 {{kindergarten}} 별님반의 어린이였습니다.",
+        "담임이셨던 {{teacher}} 선생님은 몽실이를 데리고 무대에 오르겠다며 울먹이던 하람이를 다정하게 달래 주셨대요.",
+        "그날 하람이는 연극 『{{play}}』의 주인공 토끼가 되어, 종이로 만든 달을 들고 처음으로 무대에 섰습니다."
+      ],
+      "blanks": [
+        {
+          "id": "kindergarten",
+          "label": "다녔던 유치원",
+          "placeholder": "유치원 이름",
+          "type": "text",
+          "answers": ["해바라기유치원", "해바라기"],
+          "display": "해바라기유치원",
+          "ignoreAffixes": ["별님반"],
+          "evidence": ["blog-recital", "kinder-recital", "kinder-home"],
+          "hints": [
+            "발표회 날 찍은 사진을 자세히 살펴보세요. 무대 뒤에 무언가 적혀 있어요.",
+            "‘발표회’로 검색해 보는 건 어때요?"
+          ],
+          "nearMisses": [
+            { "answers": ["별님반"], "message": "별님반은 반 이름이에요. 유치원의 이름은 무엇이었을까요?" }
+          ],
+          "solution": "엄마의 블로그 '우리 하람이 첫 무대!' 사진 속 현수막(해바라기유치원 2010 꿈나무 발표회). 또는 '발표회' 검색 → 유치원 홈페이지."
+        },
+        {
+          "id": "teacher",
+          "label": "별님반 담임 선생님",
+          "placeholder": "선생님 이름",
+          "type": "text",
+          "answers": ["박은주"],
+          "display": "박은주",
+          "ignoreAffixes": ["선생님", "선생", "쌤", "교사", "담임", "님"],
+          "evidence": ["kinder-recital", "kinder-teachers", "blog-recital"],
+          "hints": [
+            "엄마는 선생님을 이름으로만 불렀어요. 성까지 알려면 유치원 쪽 기록이 필요해요.",
+            "유치원 홈페이지의 글 작성자나 ‘선생님 소개’ 메뉴를 확인해 보세요."
+          ],
+          "nearMisses": [
+            { "answers": ["은주"], "message": "이름은 맞아요! 성까지 알 수 있는 기록이 있을까요?" },
+            { "answers": ["최미영", "이소라"], "message": "그분은 다른 반 선생님이었어요. 하람이는 어느 반이었죠?" }
+          ],
+          "solution": "엄마의 블로그 '은주 선생님' + 유치원 홈페이지 발표회 후기 작성자(별님반 담임 박은주) 또는 '2010학년도 선생님 소개'."
+        },
+        {
+          "id": "play",
+          "label": "별님반 연극의 제목",
+          "placeholder": "연극 제목",
+          "type": "text",
+          "answers": ["달토끼의 소원"],
+          "display": "달토끼의 소원",
+          "evidence": ["kinder-recital", "blog-recital", "moment-jiwoo-throwback"],
+          "hints": [
+            "그해 발표회에는 토끼가 나오는 무대가 하나가 아니었어요. 하람이가 어느 반이었는지가 중요해요.",
+            "유치원 홈페이지 추억 앨범의 발표회 글에서 별님반의 순서를 찾아보세요."
+          ],
+          "nearMisses": [
+            { "answers": ["토끼와 거북이"], "message": "토끼가 나오긴 하지만, 그건 다른 반의 연극이었어요. 하람이는 어느 반이었죠?" },
+            { "answers": ["달토끼"], "message": "거의 다 왔어요! 연극의 전체 제목을 적어 주세요." }
+          ],
+          "solution": "하람의 반(별님반: 엄마 블로그·지우의 Moment) + 유치원 발표회 후기의 반별 순서 → 별님반 연극 『달토끼의 소원』. 햇님반의 『토끼와 거북이』는 함정."
+        }
+      ],
+      "completeLines": [
+        { "speaker": "guide", "expression": "happy", "text": "무대 위의 작은 토끼라니, 상상만 해도 귀여워요. 이야기가 점점 선명해지고 있어요!" }
+      ]
+    },
+    {
+      "id": "ch3",
+      "number": 3,
+      "title": "다시 그리는 이야기",
+      "period": "2024 – 2026",
+      "illustration": "IMG-DIARY-003",
+      "paragraphs": [
+        "돌잡이 때 붙잡았던 색연필은 결국 하람이의 길이 되었습니다. 하람이는 지금 {{university}}에서 그림을 공부하고 있어요.",
+        "그리고 올가을, 하람이는 첫 그림책 『{{picturebook}}』을 전시장에 걸었습니다. 오래전 그 토끼 인형이 주인공인 이야기랍니다."
+      ],
+      "blanks": [
+        {
+          "id": "university",
+          "label": "지금 다니는 학교",
+          "placeholder": "학교 이름",
+          "type": "text",
+          "answers": ["솔빛대학교", "솔빛대", "솔빛대학"],
+          "display": "솔빛대학교",
+          "ignoreAffixes": ["시각디자인학과", "시각디자인과", "시각디자인", "시디", "24"],
+          "evidence": ["profile:moment:haram.draws", "moment-aunt-entrance", "club-exhibition"],
+          "hints": [
+            "하람이는 많은 걸 올리지 않지만, 자기소개 한 줄 정도는 남겼을지도 몰라요.",
+            "Moment에서 하람이의 프로필이나, 이모가 올린 입학식 사진을 확인해 보세요."
+          ],
+          "nearMisses": [
+            { "answers": ["시각디자인", "시각디자인학과", "시디"], "message": "전공은 맞아요! 빈칸에는 학교 이름을 적어 주세요." }
+          ],
+          "solution": "하람의 Moment 프로필 '솔빛대 시디 24'(본인 공개), 이모의 입학식 사진 속 표지석, 책갈피 동아리 블로그."
+        },
+        {
+          "id": "picturebook",
+          "label": "첫 그림책의 제목",
+          "placeholder": "그림책 제목",
+          "type": "text",
+          "answers": ["몽실이의 긴 여행"],
+          "display": "몽실이의 긴 여행",
+          "evidence": ["club-exhibition", "review-exhibition"],
+          "hints": [
+            "하람이는 제목을 직접 밝히지 않았어요. 전시를 연 쪽의 기록을 찾아보세요.",
+            "‘그림책 전시’나 ‘책갈피’로 검색해 보세요."
+          ],
+          "nearMisses": [
+            { "answers": ["작은 책들의 산책"], "message": "그건 전시 전체의 이름이에요. 하람이의 작품 제목은 따로 있어요." },
+            { "answers": ["몽실이"], "message": "주인공은 맞아요! 그림책의 전체 제목을 적어 주세요." }
+          ],
+          "solution": "책갈피 블로그의 전시 안내(참여 작품 목록) 또는 '책 읽는 오후'의 관람기. 하람 본인의 게시물에서는 제목이 가려져 있음."
+        }
+      ],
+      "completeLines": [
+        { "speaker": "guide", "expression": "happy", "text": "어린 날의 토끼 인형이 그림책이 되었네요. 이야기가 한 바퀴를 돌아 제자리로 왔어요." }
+      ]
+    }
+  ],
+  "scrapbook": {
+    "title": "스크랩북",
+    "empty": "아직 붙여 둔 기록이 없어요. 브라우저에서 마음에 드는 기록을 찾으면 ☆ 스크랩을 눌러 보세요."
+  },
+  "finalPage": {
+    "title": "이야기의 마지막 장",
+    "incomplete": "아직 채워지지 않은 페이지가 있어요. 모든 챕터를 완성하면 이야기를 마무리할 수 있어요.",
+    "complete": "모든 페이지가 채워졌어요. 완성된 이야기를 처음부터 끝까지 읽어 볼까요?",
+    "buttonLabel": "완성된 이야기 펼쳐 보기"
+  }
+}
