@@ -704,6 +704,9 @@
   flex: 0 0 auto;
   width: 56px;
 }
+.celebration__guide-portrait .img-asset {
+  border-radius: 10px;
+}
 .celebration__guide p {
   margin: 0;
   font-size: 0.95rem;

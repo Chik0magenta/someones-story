@@ -100,7 +100,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 150px;
+  bottom: 126px; /* 대화창 뒤로 살짝 들어가게 */
   width: min(300px, 60vw, 42dvh);
   margin: 0 auto;
   animation: rise-in 0.5s ease both;
@@ -231,7 +231,7 @@
     width: 58px;
   }
   .intro-scene__portrait {
-    bottom: 170px;
+    bottom: 112px;
   }
   .title-scene__card {
     padding: 32px 20px 22px;

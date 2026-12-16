@@ -226,8 +226,8 @@
   "characterIds": ["haram"],
   "age": "5세",
   "puzzleRelevant": true,
-  "visualClues": ["무대 위 현수막: '해바라기유치원 2010 꿈나무 발표회'"],  // 퍼즐 단서. 플레이스홀더에 표시되고 검색됨
-  "status": "placeholder",
+  "visualClues": ["무대 위 현수막: '해바라기유치원 2010 꿈나무 발표회'"],  // 퍼즐 단서. 플레이스홀더와 대체 텍스트에 포함됨 (검색되지 않음)
+  "status": "ready",  // placeholder | ready
   "usage": "blog-recital 본문"
 }
 ```

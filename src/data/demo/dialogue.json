@@ -11,7 +11,7 @@
       { "role": "기획·시나리오", "name": "Someone's Story 팀 (임시)" },
       { "role": "프로토타입", "name": "v0.1 · React + TypeScript" },
       { "role": "캠페인", "name": "개인정보보호 인식 제고 캠페인" },
-      { "role": "이미지·음악", "name": "제작 예정 (현재 플레이스홀더와 합성음)" }
+      { "role": "음악·효과음", "name": "제작 예정 (현재 합성음)" }
     ]
   },
   "guide": {

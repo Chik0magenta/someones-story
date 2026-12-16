@@ -13,6 +13,12 @@
   object-fit: cover;
 }
 
+/* 투명 배경 캐릭터 */
+.img-asset--portrait {
+  border-radius: 0;
+  background: transparent;
+}
+
 .ph {
   position: relative;
   width: 100%;

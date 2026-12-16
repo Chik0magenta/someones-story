@@ -46,9 +46,11 @@ export function ImageAsset({ id, variant = 'full', className = '', alt, showClue
   const altText = alt ?? spec.description;
 
   if (file && !failed) {
+    // 사진 속 글씨 같은 단서는 화면을 볼 수 없는 플레이어에게도 전해져야 한다
+    const fullAlt = alt ?? [spec.description, ...spec.visualClues].join(' ');
     return (
       <div className={`img-asset img-asset--${variant} ${className}`} style={aspect}>
-        <img src={assetUrl(file)} alt={altText} loading="lazy" decoding="async" onError={() => setFailed(true)} />
+        <img src={assetUrl(file)} alt={fullAlt} loading="lazy" decoding="async" onError={() => setFailed(true)} />
       </div>
     );
   }

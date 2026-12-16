@@ -53,7 +53,7 @@ Edge가 없는 환경에서는 `npx playwright install chromium` 후 `playwright
 
 ## 이미지·소리 넣기
 
-현재는 실제 이미지·음원 없이 동작합니다.
+이미지 34장은 모두 들어 있고(WebP), 음원은 아직 없어 합성음으로 동작합니다.
 
 - **이미지**: 없으면 같은 비율의 플레이스홀더에 ID·설명·해상도·퍼즐 단서가 표시됩니다.
   `public/assets/images/...` 에 `assets.json`의 경로대로 파일을 넣으면 자동으로 교체됩니다.
@@ -67,7 +67,7 @@ Edge가 없는 환경에서는 `npx playwright install chromium` 후 `playwright
 
 ```
 ├─ index.html
-├─ public/assets/            실제 이미지·소리 파일을 넣는 곳 (지금은 비어 있음)
+├─ public/assets/            실제 이미지·소리 파일을 넣는 곳 (이미지 34장, 소리는 아직 없음)
 ├─ src/
 │  ├─ data/                  시나리오 데이터 (JSON)
 │  │  ├─ assets.json         이미지 명세 34개

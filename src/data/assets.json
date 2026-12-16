@@ -52,7 +52,7 @@
       "age": null,
       "puzzleRelevant": false,
       "visualClues": [],
-      "status": "placeholder",
+      "status": "ready",
       "usage": "타이틀 화면"
     },
     {
@@ -66,7 +66,7 @@
       "age": null,
       "puzzleRelevant": false,
       "visualClues": [],
-      "status": "placeholder",
+      "status": "ready",
       "usage": "도입부 대화"
     },
     {
@@ -80,7 +80,7 @@
       "age": "불명(앳된 인상)",
       "puzzleRelevant": false,
       "visualClues": [],
-      "status": "placeholder",
+      "status": "ready",
       "usage": "도입부, 안내 대화창 초상"
     },
     {
@@ -94,7 +94,7 @@
       "age": "불명(앳된 인상)",
       "puzzleRelevant": false,
       "visualClues": [],
-      "status": "placeholder",
+      "status": "ready",
       "usage": "챕터 완성, 다이어리 완성 축하"
     },
     {
@@ -108,7 +108,7 @@
       "age": "불명(앳된 인상)",
       "puzzleRelevant": false,
       "visualClues": [],
-      "status": "placeholder",
+      "status": "ready",
       "usage": "최종 제출 직전 대사"
     },
     {
@@ -122,7 +122,7 @@
       "age": null,
       "puzzleRelevant": false,
       "visualClues": [],
-      "status": "placeholder",
+      "status": "ready",
       "usage": "Moment 프로필, 엔딩 메신저의 수신자 프로필"
     },
     {
@@ -136,7 +136,7 @@
       "age": null,
       "puzzleRelevant": false,
       "visualClues": [],
-      "status": "placeholder",
+      "status": "ready",
       "usage": "Daylog 블로그 프로필"
     },
     {
@@ -150,7 +150,7 @@
       "age": null,
       "puzzleRelevant": false,
       "visualClues": [],
-      "status": "placeholder",
+      "status": "ready",
       "usage": "Moment 프로필"
     },
     {
@@ -164,7 +164,7 @@
       "age": "21세",
       "puzzleRelevant": false,
       "visualClues": [],
-      "status": "placeholder",
+      "status": "ready",
       "usage": "Moment 프로필"
     },
     {
@@ -178,7 +178,7 @@
       "age": null,
       "puzzleRelevant": false,
       "visualClues": [],
-      "status": "placeholder",
+      "status": "ready",
       "usage": "Daylog 블로그 프로필"
     },
     {
@@ -192,7 +192,7 @@
       "age": null,
       "puzzleRelevant": false,
       "visualClues": [],
-      "status": "placeholder",
+      "status": "ready",
       "usage": "Daylog 블로그 프로필"
     },
     {
@@ -206,7 +206,7 @@
       "age": null,
       "puzzleRelevant": false,
       "visualClues": [],
-      "status": "placeholder",
+      "status": "ready",
       "usage": "Daylog 블로그 프로필"
     },
     {
@@ -220,13 +220,13 @@
       "age": "0세",
       "puzzleRelevant": false,
       "visualClues": [],
-      "status": "placeholder",
+      "status": "ready",
       "usage": "햇살 일기 · 햇살아, 반가워 (2005-05-21)"
     },
     {
       "id": "IMG-BLOG-002",
       "path": "assets/images/posts/IMG-BLOG-002.webp",
-      "description": "2006년 첫돌. 분홍 한복을 입은 아기가 돌상 앞에서 색연필을 꼭 쥐고 있다. 옆자리에 새것 같은 하얀 토끼 인형(왼쪽 귀에 선명한 파란 리본).",
+      "description": "2006년 첫돌. 분홍 한복을 입은 아기가 돌상 앞에서 활짝 웃으며 새것 같은 하얀 토끼 인형(귀에 선명한 파란 리본)을 안고 있다.",
       "style": "2006년 디지털카메라 사진 느낌",
       "width": 1200,
       "height": 900,
@@ -234,13 +234,13 @@
       "age": "1세",
       "puzzleRelevant": false,
       "visualClues": [],
-      "status": "placeholder",
+      "status": "ready",
       "usage": "햇살 일기 · 우리 햇살이 첫돌 (2006-05-15)"
     },
     {
       "id": "IMG-BLOG-003",
       "path": "assets/images/posts/IMG-BLOG-003.webp",
-      "description": "2007년, 노란 내복을 입은 두 살 아이가 하얀 토끼 인형을 꼭 끌어안고 낮잠을 자는 모습. 인형 왼쪽 귀의 파란 리본이 살짝 바래 있다.",
+      "description": "2007년, 꽃무늬 잠옷을 입은 두 살 아이가 하얀 토끼 인형을 꼭 끌어안고 낮잠을 자는 모습. 인형 왼쪽 귀의 파란 리본이 살짝 바래 있다.",
       "style": "2007년 디지털카메라 사진 느낌, 오후 햇살",
       "width": 1200,
       "height": 900,
@@ -248,7 +248,7 @@
       "age": "2세",
       "puzzleRelevant": false,
       "visualClues": [],
-      "status": "placeholder",
+      "status": "ready",
       "usage": "햇살 일기 · 몽실이 없인 못 자요 (2007-09-08)"
     },
     {
@@ -265,7 +265,7 @@
         "무대 뒤 현수막에 '해바라기유치원 2010 꿈나무 발표회'라고 적혀 있다.",
         "아이는 토끼 귀 머리띠를 하고 종이 달을 들고 있다."
       ],
-      "status": "placeholder",
+      "status": "ready",
       "usage": "햇살 일기 · 우리 하람이 첫 무대! (2010-12-18)"
     },
     {
@@ -279,7 +279,7 @@
       "age": null,
       "puzzleRelevant": false,
       "visualClues": [],
-      "status": "placeholder",
+      "status": "ready",
       "usage": "햇살 일기 · 성장 일기를 마치며 (2024-02-15)"
     },
     {
@@ -295,7 +295,7 @@
       "visualClues": [
         "사진 오른쪽 아래에 주황색 디지털 날짜 표시 '2006.05.13'이 찍혀 있다."
       ],
-      "status": "placeholder",
+      "status": "ready",
       "usage": "Moment · 이모 수정의 '15년 전 오늘' (2021-05-13)"
     },
     {
@@ -312,7 +312,7 @@
         "교문 옆 표지석에 '솔빛대학교'라고 새겨져 있다.",
         "학생의 얼굴은 보이지 않는다(뒷모습)."
       ],
-      "status": "placeholder",
+      "status": "ready",
       "usage": "Moment · 이모 수정의 입학식 게시물 (2024-03-04)"
     },
     {
@@ -329,7 +329,7 @@
         "아이들 대부분이 노란 별 머리띠를 하고 있다.",
         "가운데 아이만 토끼 귀 머리띠를 하고 있다."
       ],
-      "status": "placeholder",
+      "status": "ready",
       "usage": "Moment · 지우의 추억 소환 (2023-12-09)"
     },
     {
@@ -345,7 +345,7 @@
       "visualClues": [
         "포스터에 '책갈피 가을 정기 전시 〈작은 책들의 산책〉 2026.10.13–10.18 · 솔빛대학교 예술관 1층 갤러리'라고 적혀 있다."
       ],
-      "status": "placeholder",
+      "status": "ready",
       "usage": "Moment · 지우의 전시 관람 게시물 (2026-10-16)"
     },
     {
@@ -361,7 +361,7 @@
       "visualClues": [
         "표지의 제목 부분은 노란 포스트잇으로 가려져 있다."
       ],
-      "status": "placeholder",
+      "status": "ready",
       "usage": "Moment · 하람의 그림책 더미 게시물 (2026-09-20)"
     },
     {
@@ -375,7 +375,7 @@
       "age": null,
       "puzzleRelevant": false,
       "visualClues": [],
-      "status": "placeholder",
+      "status": "ready",
       "usage": "Moment · 하람의 새 학기 게시물 (2025-03-10)"
     },
     {
@@ -389,7 +389,7 @@
       "age": null,
       "puzzleRelevant": false,
       "visualClues": [],
-      "status": "placeholder",
+      "status": "ready",
       "usage": "해바라기유치원 홈페이지 메인"
     },
     {
@@ -403,7 +403,7 @@
       "age": "30대 초반(2010년)",
       "puzzleRelevant": false,
       "visualClues": [],
-      "status": "placeholder",
+      "status": "ready",
       "usage": "해바라기유치원 '선생님 소개' 페이지 + 엔딩 메신저의 사칭 계정 프로필 사진(동일 이미지 재사용)"
     },
     {
@@ -419,7 +419,7 @@
       "visualClues": [
         "아이들 얼굴은 모두 해 모양 스티커로 가려져 있다."
       ],
-      "status": "placeholder",
+      "status": "ready",
       "usage": "해바라기유치원 추억 앨범 · 2010 꿈나무 발표회를 마치고 (2010-12-20)"
     },
     {
@@ -435,7 +435,7 @@
       "visualClues": [
         "포스터에 '〈작은 책들의 산책〉 2026.10.13–10.18 · 솔빛대학교 예술관 1층 갤러리'라고 적혀 있다."
       ],
-      "status": "placeholder",
+      "status": "ready",
       "usage": "책갈피 블로그 · 2026 가을 정기 전시 안내 (2026-10-05)"
     },
     {
@@ -449,7 +449,7 @@
       "age": null,
       "puzzleRelevant": false,
       "visualClues": [],
-      "status": "placeholder",
+      "status": "ready",
       "usage": "책 읽는 오후 · 가을 그림책 전시 산책 기록 (2026-10-20)"
     },
     {
@@ -463,7 +463,7 @@
       "age": null,
       "puzzleRelevant": false,
       "visualClues": [],
-      "status": "placeholder",
+      "status": "ready",
       "usage": "느린 산책 노트 · 카페 하람에서 보낸 오후 (2025-08-02)"
     },
     {
@@ -477,7 +477,7 @@
       "age": null,
       "puzzleRelevant": false,
       "visualClues": [],
-      "status": "placeholder",
+      "status": "ready",
       "usage": "다이어리 표지"
     },
     {
@@ -491,7 +491,7 @@
       "age": "1~2세",
       "puzzleRelevant": false,
       "visualClues": [],
-      "status": "placeholder",
+      "status": "ready",
       "usage": "다이어리 Chapter 01"
     },
     {
@@ -505,7 +505,7 @@
       "age": "5세(한국식 여섯 살)",
       "puzzleRelevant": false,
       "visualClues": [],
-      "status": "placeholder",
+      "status": "ready",
       "usage": "다이어리 Chapter 02"
     },
     {
@@ -519,13 +519,13 @@
       "age": "21세(뒷모습)",
       "puzzleRelevant": false,
       "visualClues": [],
-      "status": "placeholder",
+      "status": "ready",
       "usage": "다이어리 Chapter 03"
     },
     {
       "id": "IMG-END-001",
       "path": "assets/images/ending/IMG-END-001.webp",
-      "description": "엔딩 해설 화면 배경. 불 꺼진 방, 덮인 다이어리 위에 놓인 스마트폰 화면의 차가운 빛만 번진다.",
+      "description": "엔딩 해설 화면 배경. 어두운 방, 스탠드 하나만 켜진 책상 위에 덮인 다이어리와 스마트폰이 놓여 있다.",
       "style": "어두운 사실적 일러스트, 남색·회색 톤, 공포 연출 금지",
       "width": 1920,
       "height": 1080,
@@ -533,7 +533,7 @@
       "age": null,
       "puzzleRelevant": false,
       "visualClues": [],
-      "status": "placeholder",
+      "status": "ready",
       "usage": "캠페인 메시지 화면 배경"
     }
   ]
